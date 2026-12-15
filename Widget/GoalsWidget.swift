@@ -259,7 +259,7 @@ struct GoalsWidgetView: View {
             if let error = entry.error {
                 heading("Прогресс недоступен")
                 Text(error).font(.system(size: 13)).foregroundStyle(quiet).lineLimit(2)
-                Link("Открыть Study Relay", destination: appURL).font(.system(size: 13, weight: .semibold))
+                Link("Открыть cbox widget", destination: appURL).font(.system(size: 13, weight: .semibold))
             } else if let goal = activeGoal {
                 details(goal)
                     .transition(.push(from: .bottom))

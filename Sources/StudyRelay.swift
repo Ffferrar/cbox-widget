@@ -11,7 +11,7 @@ private let quickAddSaved = Notification.Name("StudyRelay.QuickAddSaved")
 @main
 struct StudyRelay: App {
     var body: some Scene {
-        Window("Study Relay", id: "main") {
+        Window("cbox widget", id: "main") {
             RelayView()
                 .handlesExternalEvents(preferring: mainRoutes, allowing: mainRoutes)
         }
@@ -152,7 +152,7 @@ struct RelayView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .navigationTitle("Study Relay")
+            .navigationTitle("cbox widget")
             .navigationSplitViewColumnWidth(min: 140, ideal: 162, max: 200)
             .safeAreaInset(edge: .bottom) {
                 SettingsLink { Label("Настройки", systemImage: "gearshape") }

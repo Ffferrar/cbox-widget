@@ -6,7 +6,7 @@ if [[ -z "${DEVELOPER_DIR:-}" && -x /Applications/Xcode.app/Contents/Developer/u
     export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
 
-app="${STUDY_RELAY_BUILD_OUTPUT:-artifacts/Study Relay.app}"
+app="${STUDY_RELAY_BUILD_OUTPUT:-artifacts/cbox widget.app}"
 identity="${STUDY_RELAY_SIGN_IDENTITY:-}"
 group="${STUDY_RELAY_GROUP:-}"
 
@@ -68,11 +68,11 @@ if [[ -n "$identity" || -n "$group" ]]; then
     fi
 fi
 
-xcodebuild -project StudyRelay.xcodeproj -scheme 'Study Relay' -configuration Release \
+xcodebuild -project StudyRelay.xcodeproj -scheme 'cbox widget' -configuration Release \
     -destination 'platform=macOS' -derivedDataPath "$build_dir" -quiet \
     CODE_SIGNING_ALLOWED=NO "STUDY_RELAY_GROUP=$group" build
 
-built="$build_dir/Build/Products/Release/Study Relay.app"
+built="$build_dir/Build/Products/Release/cbox widget.app"
 widget="$built/Contents/PlugIns/StudyRelayWidget.appex"
 if [[ -z "$identity" ]]; then
     /usr/bin/codesign --force --sign - --entitlements Config/LocalWidget.entitlements "$widget"

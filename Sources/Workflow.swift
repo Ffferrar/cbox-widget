@@ -429,7 +429,7 @@ struct Workflow: Sendable {
         try JSONSerialization.data(withJSONObject: metadata)
             .write(to: upload.appendingPathComponent("dataset-metadata.json"))
         var args = ["--no-warn", "datasets", previous == nil ? "create" : "version", "-p", upload.path, "--keep-tabular"]
-        if previous != nil { args += ["--message", "Files from Study Relay"] }
+        if previous != nil { args += ["--message", "Files from cbox widget"] }
         let response: String
         do { response = try run(cli, args) }
         catch WorkflowStageError.cliFailed(let output) {
